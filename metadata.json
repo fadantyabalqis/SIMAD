@@ -1,0 +1,6 @@
+{
+  "name": "SIMAD Desa Online",
+  "description": "Sistem Informasi Manajemen Desa (Desa Online) Kabupaten Banjarnegara dengan manajemen layanan digital desa, POS, pesanan online, keuangan, dan pemetaan desa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,118 @@
+================================================================================
+PRODUCT REQUIREMENTS DOCUMENT (PRD) - DESA ONLINE (desaonline-new)
+================================================================================
+Fokus Rilis  : Perbaikan Sidebar Persisten, Layout Desktop (PC/Laptop), & Posisi Peta
+Target       : AI Coding Assistant / Frontend Developer
+
+1. RINGKASAN MASALAH
+--------------------
+Saat ini aplikasi web Desa Online memiliki tiga bug antarmuka (UI/Layout) utama:
+a. Sidebar Hilang di Halaman Fitur Lain: Saat pengguna berpindah dari halaman
+   utama/dashboard ke halaman fitur lain, sidebar navigasi menghilang, tidak
+   ter-render, atau tertimpa oleh gaya halaman tersebut.
+b. Layout Berantakan di PC/Laptop: Ukuran elemen, container, grid/flexbox, dan
+   jarak (spacing) pada layar desktop (>= 1024px) tidak proporsional, bertumpuk,
+   atau menimbulkan horizontal scroll.
+c. Posisi Peta di Bagian Atas: Komponen peta keluar dari wadah yang disediakan
+   dan melayang/muncul di bagian paling atas halaman.
+
+2. TUJUAN PERBAIKAN (GOALS)
+---------------------------
+- Mewujudkan arsitektur "Persistent App Shell" di mana sidebar selalu tampil
+  konsisten di seluruh halaman fitur dan menandai menu yang aktif.
+- Menstabilkan tata letak responsif pada resolusi layar laptop (1366x768) hingga
+  PC/monitor besar (1920x1080+).
+- Mengunci komponen peta agar berada presisi di dalam container/card tujuannya
+  dengan ukuran dan layer (z-index) yang tepat.
+
+3. SPESIFIKASI KEBUTUHAN FUNGSIONAL
+-----------------------------------
+[FR-01] Master Layout / App Shell (Sidebar + Main Content)
+- Gunakan struktur layout dua kolom untuk layar desktop (>= 1024px):
+  1. Sidebar (Kiri): Lebar tetap (250px - 260px), tinggi 100vh (sticky/fixed),
+     dan memiliki scroll vertikal independen (overflow-y: auto).
+  2. Konten Utama (Kanan): Mengisi sisa ruang layar (flex: 1) untuk menampung
+     topbar/header dan isi dari masing-masing halaman fitur.
+
+[FR-02] Konsistensi Sidebar di Semua Halaman Fitur
+- Pastikan seluruh halaman fitur menggunakan/mewarisi komponen/template Sidebar
+  yang sama (pusatkan di satu file layout/komponen, jangan duplikasi manual).
+- Periksa jalur import CSS/JS pada setiap halaman fitur; pastikan tidak ada aturan
+  CSS yang menyembunyikan sidebar (seperti display: none atau visibility: hidden)
+  di mode desktop.
+- Periksa tag HTML di setiap halaman; pastikan tidak ada tag penutup (</div>)
+  yang kurang atau berlebih yang merusak struktur grid/flex utama.
+
+[FR-03] Active State & Responsivitas Mobile
+- Tambahkan logika penanda menu aktif (active class) pada sidebar sesuai URL
+  atau rute fitur yang sedang dibuka.
+- Pada layar kecil (< 1024px), sidebar boleh menggunakan toggle/drawer, tetapi
+  pada layar PC/laptop (>= 1024px) sidebar wajib tampil terbuka secara default.
+
+[FR-04] Tata Letak Proporsional Layar PC & Laptop
+- Gunakan CSS Grid / Flexbox dengan gap yang konsisten untuk kartu (cards),
+  formulir, dan bagian konten.
+- Terapkan max-width container yang rapi (misal: 1280px - 1440px) agar konten
+  tidak melar ekstrem di layar monitor lebar.
+- Hilangkan horizontal scrollbar yang tidak perlu (overflow-x: hidden pada body/
+  wrapper utama, dan overflow-x: auto khusus pada wrapper tabel data).
+
+[FR-05] Penempatan & Perilaku Komponen Peta
+- Pastikan elemen target peta (misal: <div id="map">) berada di dalam struktur
+  HTML container/card peta yang semestinya di dalam area konten utama.
+- Hapus properti CSS seperti position: fixed atau position: absolute dengan
+  top: 0 yang membuat peta naik ke bagian atas layar.
+- Atur container peta dengan: position: relative; width: 100%; dan tinggi (height)
+  yang eksplisit (misal: 400px atau 450px).
+- Atur z-index peta lebih rendah dari sidebar/header/dropdown (misal: z-index: 1
+  untuk peta, z-index: 40-50 untuk sidebar dan header).
+- Jika menggunakan library peta (Leaflet/Mapbox/Google Maps), panggil fungsi
+  resize/invalidateSize() setelah layout selesai dimuat agar peta ter-render utuh.
+
+4. KRITERIA PENERIMAAN (DEFINITION OF DONE)
+-------------------------------------------
+[ ] Sidebar tetap muncul dan stabil saat membuka halaman utama maupun SEMUA
+    halaman fitur lainnya.
+[ ] Menu aktif di sidebar tersorot sesuai halaman yang sedang dibuka.
+[ ] Tampilan rapi dan proporsional pada layar laptop (1366x768) dan PC (1920x1080)
+    tanpa elemen bertumpuk atau terpotong.
+[ ] Peta berada tepat di dalam ruang/container yang disediakan, tidak muncul di
+    bagian atas halaman, dan tidak menutupi sidebar saat halaman di-scroll.
+
+
+================================================================================
+PROMPT PERINTAH UNTUK AI (SALIN & TEMPEL KE AI CODING ASSISTANT ANDA)
+================================================================================
+
+"Saya ingin kamu melakukan perbaikan UI dan Layout pada repositori 'desaonline-new'
+berdasarkan PRD di atas. Ikuti langkah kerja berikut secara berurutan dan teliti:
+
+1. AUDIT STRUKTUR PROYEK:
+   Periksa struktur folder, sistem routing/halaman, komponen layout/sidebar,
+   serta file CSS utama pada repositori ini. Identifikasi mengapa sidebar hilang
+   saat membuka halaman fitur lain, mengapa layout berantakan di layar PC/laptop,
+   dan mengapa peta muncul di bagian atas halaman.
+
+2. PERBAIKI PERSISTENT SIDEBAR (PRIORITAS UTAMA):
+   - Satukan struktur sidebar ke dalam satu Master Layout / komponen utama dan
+     pastikan SEMUA halaman fitur memanggil/menggunakannya secara konsisten.
+   - Pastikan pada layar PC/laptop (>= 1024px) sidebar selalu tampil di sisi kiri
+     dan konten utama berada di sisi kanan tanpa saling menimpa.
+   - Pastikan menu pada sidebar memiliki status aktif (active state) sesuai
+     halaman fitur yang dibuka.
+
+3. RAPIKAN LAYOUT DESKTOP (PC & LAPTOP):
+   - Perbaiki CSS grid/flexbox, ukuran container, padding/margin, dan breakpoint
+     desktop agar tampilan rapi di resolusi 1366x768 hingga 1920x1080 tanpa
+     horizontal scroll atau elemen yang bertumpuk.
+
+4. PERBAIKI PENEMPATAN & RENDER PETA:
+   - Pindahkan elemen peta ke dalam container/card yang seharusnya di dalam
+     konten utama.
+   - Perbaiki CSS positioning (hindari fixed/absolute ke atas layar), berikan
+     tinggi (height) yang jelas, atur z-index di bawah sidebar/header, dan
+     pastikan peta ter-render penuh (panggil invalidateSize/resize jika perlu).
+
+5. EKSEKUSI & RINGKASAN:
+   Tuliskan perbaikan kode secara lengkap pada file-file yang terdampak, lalu
+   berikan ringkasan file mana saja yang diubah beserta penjelasan perbaikannya."
